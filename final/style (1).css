@@ -1,0 +1,196 @@
+:root {
+  --primary: #66ff66;
+  --secondary: #183d24;
+  --accent: #ff6666;
+  --neutral: #d5ffd5;
+  --screen: #101410;
+  --body-font: "bitcount-mono-single-circle", monospace;
+  --display-font: "bitcount-grid-single-circle", monospace;
+  --digit-size: clamp(1.875rem, 9.5vw, 2.5rem);
+  --diameter: calc(2 * var(--digit-size));
+  --gap: 0.5rem;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background-color: var(--screen);
+  background-image: radial-gradient(var(--secondary) 1px, transparent 1px);
+  background-size: 12px 12px;
+  color: var(--neutral);
+  font: 1rem/1.5 var(--body-font);
+}
+
+.console {
+  width: min(100%, 28rem);
+  padding: 1.25rem;
+  background: var(--screen);
+  border: 2px solid var(--secondary);
+  border-top: 4px solid var(--primary);
+  border-radius: 12px;
+  box-shadow: 0 6px 0 var(--secondary);
+}
+
+h1 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0 0 1rem;
+  color: var(--primary);
+  font: 700 clamp(1.65rem, 6vw, 2rem)/1.1 var(--display-font);
+}
+
+h1::after {
+  content: "";
+  width: 2.5rem;
+  height: 0.75rem;
+  background: repeating-linear-gradient(90deg, var(--secondary) 0 3px, transparent 3px 6px);
+}
+
+.playfield {
+  --inset: 0.75rem;
+  position: relative;
+  padding: var(--inset);
+  border: 1px solid var(--secondary);
+  border-radius: 8px;
+}
+
+.display {
+  padding: 0.75rem 1rem;
+  border: 2px solid var(--secondary);
+  border-radius: 4px;
+  background: repeating-linear-gradient(0deg, transparent 0 3px, rgb(102 255 102 / 4%) 3px 4px);
+}
+
+.display label { display: block; }
+
+#phone-number {
+  width: 100%;
+  min-width: 0;
+  margin-top: 0.35rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--primary);
+  font: 700 clamp(1.25rem, 5.5vw, 1.75rem)/1.3 var(--body-font);
+  letter-spacing: 0.06em;
+}
+
+#phone-number::placeholder { color: var(--neutral); opacity: 0.8; }
+
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(3, var(--diameter));
+  grid-auto-rows: var(--diameter);
+  justify-content: center;
+  gap: var(--gap);
+  margin-top: 1.5rem;
+}
+
+.key {
+  --column: 0;
+  --row: 0;
+  --step: calc(var(--diameter) + var(--gap));
+  pointer-events: none;
+}
+
+/* Columns are measured from the center, rows from the bottom. */
+.key:nth-child(3n + 1) { --column: -1; }
+.key:nth-child(3n)     { --column: 1; }
+.key:nth-child(-n + 9) { --row: 1; }
+.key:nth-child(-n + 6) { --row: 2; }
+.key:nth-child(-n + 3) { --row: 3; }
+
+.key input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  clip-path: inset(50%);
+}
+
+.face {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 2em;
+  height: 2em;
+  padding: 0;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  background: var(--secondary);
+  color: var(--primary);
+  box-shadow: inset 0 0 0 3px var(--screen), 0 3px 0 var(--secondary);
+  font: 700 var(--digit-size)/1 var(--display-font);
+  cursor: pointer;
+  touch-action: manipulation;
+  pointer-events: auto;
+  user-select: none;
+}
+
+.face::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1px dashed currentColor;
+  border-radius: 50%;
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.symbol .face { color: var(--accent); background: var(--screen); }
+.face:hover { border-color: var(--neutral); }
+.face:active { box-shadow: inset 0 0 0 4px var(--screen); }
+#phone-number:focus-visible,
+.key input:focus-visible + .face {
+  outline: 3px solid var(--neutral);
+  outline-offset: 3px;
+}
+
+/* Checking a key launches its face. Catching it unchecks the same key. */
+.key input:checked + .face {
+  position: absolute;
+  z-index: 1;
+  left: calc((100% - 2em) / 2 + var(--column) * var(--step));
+  bottom: calc(var(--inset) + var(--row) * var(--step) + (var(--diameter) - 2em) / 2);
+  background: var(--accent);
+  color: var(--screen);
+  border-color: var(--accent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .key input:checked + .face {
+    animation: ricochet 6s linear both, shrink 6s step-end both;
+  }
+
+  .key input:focus-visible + .face { animation-play-state: paused; }
+}
+
+/* Each leg takes longer. After the last rebound the digit settles at its key. */
+@keyframes ricochet {
+  9%  { left: calc(100% - 2em); bottom: 36%; }
+  29% { left: 48%; bottom: calc(100% - 2em); }
+  61% { left: 0; bottom: 41%; animation-timing-function: ease-out; }
+}
+
+@keyframes shrink {
+  0%   { font-size: var(--digit-size); }
+  9%   { font-size: calc(var(--digit-size) * 0.92); }
+  29%  { font-size: calc(var(--digit-size) * 0.84); }
+  61%, 100% { font-size: calc(var(--digit-size) * 0.76); }
+}
+
+.instructions { max-width: 32ch; margin: 1.5rem auto 0; text-align: center; }
+
+@media (min-width: 48rem) {
+  body { padding: 3rem; }
+  .console { padding: 2rem; }
+}

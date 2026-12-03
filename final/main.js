@@ -50,3 +50,31 @@ function loop() {
 }
 
 loop();
+
+function update(ball) {
+  ball.x += ball.velX;
+  ball.y += ball.velY;
+
+  const right = playfield.clientWidth - ball.face.offsetWidth;
+  const bottom = playfield.clientHeight - ball.face.offsetHeight;
+
+  if (ball.x <= 0) {
+    ball.x = 0;
+    ball.velX = 2;
+  }
+
+  if (ball.x >= right) {
+    ball.x = right;
+    ball.velX = -2;
+  }
+
+  if (ball.y <= 0) {
+    ball.y = 0;
+    ball.velY = 2;
+  }
+
+  if (ball.y >= bottom) {
+    ball.y = bottom;
+    ball.velY = -2;
+  }
+}

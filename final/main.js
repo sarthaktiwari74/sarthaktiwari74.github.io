@@ -78,3 +78,45 @@ function update(ball) {
     ball.velY = -2;
   }
 }
+function collisionDetect(a, b) {
+  const dx = a.x - b.x;
+  const dy = a.y - b.y;
+  const distance = Math.sqrt(dx * dx + dy * dy);
+
+  if (distance < a.face.offsetWidth) {
+    if (Math.abs(dx) > Math.abs(dy)) {
+      a.velX = 2;
+
+      if (dx < 0) {
+        a.velX = -2;
+      }
+
+      b.velX = -a.velX;
+    } else {
+      a.velY = 2;
+
+      if (dy < 0) {
+        a.velY = -2;
+      }
+
+      b.velY = -a.velY;
+    }
+  }
+}
+
+function loop() {
+  for (const ball of balls) {
+    update(ball);
+    draw(ball);
+  }
+
+  for (let i = 0; i < balls.length; i++) {
+    for (let j = i + 1; j < balls.length; j++) {
+      collisionDetect(balls[i], balls[j]);
+    }
+  }
+
+  requestAnimationFrame(loop);
+}
+
+loop();

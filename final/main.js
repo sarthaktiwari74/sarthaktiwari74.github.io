@@ -1,3 +1,4 @@
+const phoneNumber = document.querySelector("#phone-number");
 const balls = [];
 
 for (const key of document.querySelectorAll(".key:not(.symbol)")) {
@@ -13,8 +14,8 @@ for (const key of document.querySelectorAll(".key:not(.symbol)")) {
       const spot = key.getBoundingClientRect();
       ball.x = spot.left;
       ball.y = spot.top;
-      ball.velX = 2;
-      ball.velY = -2;
+      ball.velX = 1.5;
+      ball.velY = -1.5;
 
       if (ball.x > window.innerWidth / 2) {
         ball.velX = -2;
@@ -26,6 +27,7 @@ for (const key of document.querySelectorAll(".key:not(.symbol)")) {
       draw(ball);
     } else {
       balls.splice(balls.indexOf(ball), 1);
+      phoneNumber.value += input.value;
       face.style.position = "";
       face.style.left = "";
       face.style.top = "";

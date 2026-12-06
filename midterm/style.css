@@ -154,3 +154,38 @@ nav a {
   height: 300px;
   border: 2px solid var(--color-neutral);
 }
+
+footer {
+  border: 1px solid var(--color-neutral);
+  padding: var(--spacing-sm);
+  background-color: var(--color-neutral);
+  color: var(--color-text-light);
+}
+.tools-box {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-md);
+  align-items: center;
+  border: 2px solid var(--color-neutral);
+  padding: var(--spacing-md);
+  background-color: var(--color-secondary);
+  margin-bottom: var(--spacing-md);
+}
+
+.tools-box img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.equipment {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: var(--spacing-md);
+  border: 2px solid var(--color-neutral);
+  padding: var(--spacing-md);
+  padding-left: var(--spacing-lg);
+  background-color: var(--color-secondary);
+  margin-top: var(--spacing-xs);
+  margin-bottom: var(--spacing-lg);
+}

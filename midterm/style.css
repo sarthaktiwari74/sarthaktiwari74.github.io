@@ -66,11 +66,11 @@ small {
   gap: var(--spacing-xs);
   padding: var(--spacing-sm);
   border: 2px solid var(--color-neutral);
-  border-radius: var(--radius-sm);
   text-decoration: none;
   color: var(--color-neutral);
   font-family: var(--font-secondary);
   font-weight: 700;
+  white-space: nowrap;
 }
 
 .logo img {
@@ -81,8 +81,7 @@ small {
 
 header {
   display: flex;
-  align-items: flex-start;
-  gap: var(--spacing-sm);
+  align-items: stretch;
   margin-bottom: var(--spacing-lg);
 }
 
@@ -98,14 +97,22 @@ nav a {
   justify-content: center;
   padding: var(--spacing-sm);
   border: 2px solid var(--color-neutral);
+  border-left: none;
   text-decoration: none;
   color: var(--color-neutral);
   text-align: center;
 }
 
-nav a + a {
-  border-left: none;
+.nav-and-title {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
 }
+
+.title {
+  padding: var(--spacing-sm) var(--spacing-md);
+}
+
 .boxes {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -114,8 +121,9 @@ nav a + a {
 }
 
 .boxes section {
-  border: 1px solid var(--color-neutral);
+  border: 2px solid var(--color-neutral);
   padding: var(--spacing-sm);
+  background-color: var(--color-secondary);
 }
 
 .boxes img {
@@ -125,3 +133,24 @@ nav a + a {
   margin-bottom: var(--spacing-xs);
 }
 
+.where {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-md);
+  align-items: center;
+  border: 2px solid var(--color-neutral);
+  padding: var(--spacing-md);
+  background-color: var(--color-secondary);
+  margin-bottom: var(--spacing-lg);
+}
+
+.where > p {
+  grid-column: 1 / -1;
+  text-align: center;
+}
+
+.where iframe {
+  width: 100%;
+  height: 300px;
+  border: 2px solid var(--color-neutral);
+}

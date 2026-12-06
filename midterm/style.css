@@ -65,7 +65,7 @@ small {
   justify-content: center;
   gap: var(--spacing-xs);
   padding: var(--spacing-sm);
-  border: 1px solid var(--color-neutral);
+  border: 2px solid var(--color-neutral);
   border-radius: var(--radius-sm);
   text-decoration: none;
   color: var(--color-neutral);
@@ -97,7 +97,7 @@ nav a {
   align-items: center;
   justify-content: center;
   padding: var(--spacing-sm);
-  border: 1px solid var(--color-neutral);
+  border: 2px solid var(--color-neutral);
   text-decoration: none;
   color: var(--color-neutral);
   text-align: center;
@@ -106,3 +106,4 @@ nav a {
 nav a + a {
   border-left: none;
 }
+

@@ -96,8 +96,8 @@ function update(ball) {
 }
 
 function collisionDetect(a, b) {
-  const dx = a.x - b.x;
-  const dy = a.y - b.y;
+  const dx = (a.x + a.face.offsetWidth / 2) - (b.x + b.face.offsetWidth / 2);
+  const dy = (a.y + a.face.offsetHeight / 2) - (b.y + b.face.offsetHeight / 2);
   const distance = Math.sqrt(dx * dx + dy * dy);
 
   if (distance < (a.face.offsetWidth + b.face.offsetWidth) / 2) {
@@ -105,11 +105,29 @@ function collisionDetect(a, b) {
     grow(b);
 
     if (Math.abs(dx) > Math.abs(dy)) {
-      a.velX = -a.velX;
-      b.velX = -b.velX;
+      if (dx > 0) {
+        a.velX = Math.abs(a.velX);
+        b.velX = -Math.abs(b.velX);
+        a.x += 12;
+        b.x -= 12;
+      } else {
+        a.velX = -Math.abs(a.velX);
+        b.velX = Math.abs(b.velX);
+        a.x -= 12;
+        b.x += 12;
+      }
     } else {
-      a.velY = -a.velY;
-      b.velY = -b.velY;
+      if (dy > 0) {
+        a.velY = Math.abs(a.velY);
+        b.velY = -Math.abs(b.velY);
+        a.y += 12;
+        b.y -= 12;
+      } else {
+        a.velY = -Math.abs(a.velY);
+        b.velY = Math.abs(b.velY);
+        a.y -= 12;
+        b.y += 12;
+      }
     }
   }
 }

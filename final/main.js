@@ -1,4 +1,6 @@
 const phoneNumber = document.querySelector("#phone-number");
+const submit = document.querySelector("#submit");
+const message = document.querySelector("#message");
 const balls = [];
 
 for (const key of document.querySelectorAll(".key:not(.symbol)")) {
@@ -28,7 +30,13 @@ for (const key of document.querySelectorAll(".key:not(.symbol)")) {
       draw(ball);
     } else {
       balls.splice(balls.indexOf(ball), 1);
-      phoneNumber.value += input.value;
+      if (phoneNumber.value.length < 10) {
+        phoneNumber.value += input.value;
+      }
+
+      if (phoneNumber.value.length === 10) {
+        submit.disabled = false;
+      }
       face.style.position = "";
       face.style.left = "";
       face.style.top = "";
@@ -122,3 +130,7 @@ function loop() {
 }
 
 loop();
+
+submit.onclick = function () {
+  message.textContent = "Phone number successfully entered!";
+};

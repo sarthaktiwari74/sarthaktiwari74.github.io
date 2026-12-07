@@ -194,3 +194,27 @@ h1::after {
   body { padding: 3rem; }
   .console { padding: 2rem; }
 }
+
+#submit {
+  display: block;
+  width: 100%;
+  margin-top: 1rem;
+  padding: 0.75rem;
+  border: 2px solid var(--primary);
+  border-radius: 6px;
+  background: var(--secondary);
+  color: var(--primary);
+  font: 700 1.1rem/1 var(--display-font);
+  cursor: pointer;
+}
+
+#submit:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+#message {
+  margin: 0.75rem 0 0;
+  text-align: center;
+  color: var(--primary);
+}

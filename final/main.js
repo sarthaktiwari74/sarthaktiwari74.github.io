@@ -14,12 +14,12 @@ for (const key of document.querySelectorAll(".key:not(.symbol)")) {
       const spot = key.getBoundingClientRect();
       ball.x = spot.left;
       ball.y = spot.top;
-      ball.velX = 1.5;
-      ball.velY = -1.5;
+      ball.velX = Math.random() * 2 + 1;
+      ball.velY = -(Math.random() * 2 + 1);
       ball.size = 40;
 
       if (ball.x > window.innerWidth / 2) {
-        ball.velX = -1.5;
+        ball.velX = -ball.velX;
       }
 
       face.style.position = "fixed";
@@ -44,8 +44,14 @@ function draw(ball) {
 }
 
 function shrink(ball) {
-  if (ball.size > 15) {
-    ball.size -= 5;
+  if (ball.size > 22) {
+    ball.size -= 2;
+  }
+}
+
+function grow(ball) {
+  if (ball.size < 60) {
+    ball.size += 10;
   }
 }
 
@@ -58,52 +64,44 @@ function update(ball) {
 
  if (ball.x <= 0) {
     ball.x = 0;
-    ball.velX = 1.5;
+    ball.velX = -ball.velX;
     shrink(ball);
   }
 
   if (ball.x >= right) {
     ball.x = right;
-    ball.velX = -1.5;
+    ball.velX = -ball.velX;
     shrink(ball);
   }
 
   if (ball.y <= 0) {
     ball.y = 0;
-    ball.velY = 1.5;
+    ball.velY = -ball.velY;
     shrink(ball);
   }
 
   if (ball.y >= bottom) {
     ball.y = bottom;
-    ball.velY = -1.5;
+    ball.velY = -ball.velY;
     shrink(ball);
   }
 }
 
 function collisionDetect(a, b) {
-  
   const dx = a.x - b.x;
   const dy = a.y - b.y;
   const distance = Math.sqrt(dx * dx + dy * dy);
 
-  if (distance < a.face.offsetWidth) {
+  if (distance < (a.face.offsetWidth + b.face.offsetWidth) / 2) {
+    grow(a);
+    grow(b);
+
     if (Math.abs(dx) > Math.abs(dy)) {
-      a.velX = 1.5;
-
-      if (dx < 0) {
-        a.velX = -1.5;
-      }
-
-      b.velX = -a.velX;
+      a.velX = -a.velX;
+      b.velX = -b.velX;
     } else {
-      a.velY = 1.5;
-
-      if (dy < 0) {
-        a.velY = -1.5;
-      }
-
-      b.velY = -a.velY;
+      a.velY = -a.velY;
+      b.velY = -b.velY;
     }
   }
 }

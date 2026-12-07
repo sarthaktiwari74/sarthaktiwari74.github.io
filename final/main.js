@@ -4,7 +4,7 @@ const balls = [];
 for (const key of document.querySelectorAll(".key:not(.symbol)")) {
   const input = key.querySelector("input");
   const face = key.querySelector(".face");
-  const ball = { face: face, x: 0, y: 0, velX: 2, velY: -2 };
+  const ball = { face: face, x: 0, y: 0, velX: 2, velY: -2, size: 40 };
 
   face.style.animation = "none";
   face.style.bottom = "auto";
@@ -16,9 +16,10 @@ for (const key of document.querySelectorAll(".key:not(.symbol)")) {
       ball.y = spot.top;
       ball.velX = 1.5;
       ball.velY = -1.5;
+      ball.size = 40;
 
       if (ball.x > window.innerWidth / 2) {
-        ball.velX = -2;
+        ball.velX = -1.5;
       }
 
       face.style.position = "fixed";
@@ -31,6 +32,7 @@ for (const key of document.querySelectorAll(".key:not(.symbol)")) {
       face.style.position = "";
       face.style.left = "";
       face.style.top = "";
+      face.style.fontSize = "";
     }
   };
 }
@@ -38,6 +40,13 @@ for (const key of document.querySelectorAll(".key:not(.symbol)")) {
 function draw(ball) {
   ball.face.style.left = ball.x + "px";
   ball.face.style.top = ball.y + "px";
+  ball.face.style.fontSize = ball.size + "px";
+}
+
+function shrink(ball) {
+  if (ball.size > 15) {
+    ball.size -= 5;
+  }
 }
 
 function update(ball) {
@@ -47,46 +56,51 @@ function update(ball) {
   const right = window.innerWidth - ball.face.offsetWidth;
   const bottom = window.innerHeight - ball.face.offsetHeight;
 
-  if (ball.x <= 0) {
+ if (ball.x <= 0) {
     ball.x = 0;
-    ball.velX = 2;
+    ball.velX = 1.5;
+    shrink(ball);
   }
 
   if (ball.x >= right) {
     ball.x = right;
-    ball.velX = -2;
+    ball.velX = -1.5;
+    shrink(ball);
   }
 
   if (ball.y <= 0) {
     ball.y = 0;
-    ball.velY = 2;
+    ball.velY = 1.5;
+    shrink(ball);
   }
 
   if (ball.y >= bottom) {
     ball.y = bottom;
-    ball.velY = -2;
+    ball.velY = -1.5;
+    shrink(ball);
   }
 }
 
 function collisionDetect(a, b) {
+  
   const dx = a.x - b.x;
   const dy = a.y - b.y;
   const distance = Math.sqrt(dx * dx + dy * dy);
 
   if (distance < a.face.offsetWidth) {
     if (Math.abs(dx) > Math.abs(dy)) {
-      a.velX = 2;
+      a.velX = 1.5;
 
       if (dx < 0) {
-        a.velX = -2;
+        a.velX = -1.5;
       }
 
       b.velX = -a.velX;
     } else {
-      a.velY = 2;
+      a.velY = 1.5;
 
       if (dy < 0) {
-        a.velY = -2;
+        a.velY = -1.5;
       }
 
       b.velY = -a.velY;

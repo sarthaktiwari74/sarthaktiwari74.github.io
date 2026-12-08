@@ -274,6 +274,7 @@ footer {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: var(--spacing-md);
+  align-items: start;
   margin-bottom: var(--spacing-lg);
 }
 
@@ -298,6 +299,15 @@ footer {
 .makers ul {
   padding-left: var(--spacing-md);
   margin-top: var(--spacing-xs);
+}
+.makers details {
+  margin-top: var(--spacing-xs);
+}
+
+.makers summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--color-neutral);
 }
 
 .boxes p strong {
@@ -352,4 +362,47 @@ footer {
 .rules-table ul + ul,
 .rules-table li {
   border: none;
+}
+
+@media (max-width: 768px) {
+  body {
+    padding: var(--spacing-sm);
+  }
+
+  h1 {
+    font-size: 2rem;
+  }
+
+  header {
+    flex-direction: column;
+  }
+
+  nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  nav a {
+    border-left: none;
+    border-top: 1px solid var(--color-highlight);
+    padding: var(--spacing-xs);
+    font-size: 0.95rem;
+  }
+
+  .boxes,
+  .where,
+  .tools-box,
+  .equipment,
+  .rules-table {
+    grid-template-columns: 1fr;
+  }
+
+  .be-cool {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .makers {
+    grid-template-columns: 1fr 1fr;
+  }
 }

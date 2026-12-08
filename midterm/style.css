@@ -31,6 +31,7 @@
 
 body {
   font-family: var(--font-primary);
+  font-size: 1.125rem;
   line-height: 1.6;
   background-color: var(--color-background);
   color: var(--color-text-dark);
@@ -45,17 +46,22 @@ h1, h2, h3 {
 }
 
 h1 {
-  font-size: 1.953125rem;
+  font-size: 2.6rem;
   color: var(--color-primary);
 }
 
 h2 {
-  font-size: 1.5625rem;
+  font-size: 1.8rem;
+  color: var(--color-neutral);
+}
+
+h3 {
+  font-size: 1.35rem;
   color: var(--color-neutral);
 }
 
 small {
-  font-size: 0.8rem;
+  font-size: 0.95rem;
 }
 
 .logo {
@@ -64,30 +70,34 @@ small {
   align-items: center;
   justify-content: center;
   gap: var(--spacing-xs);
-  padding: var(--spacing-sm);
-  border: 2px solid var(--color-neutral);
+  padding: var(--spacing-sm) var(--spacing-md);
+  background-color: var(--color-neutral);
+  color: var(--color-text-light);
   text-decoration: none;
-  color: var(--color-neutral);
   font-family: var(--font-secondary);
   font-weight: 700;
   white-space: nowrap;
 }
 
 .logo img {
-  width: 80px;
+  width: 72px;
   height: auto;
   display: block;
+  border-radius: var(--radius-sm);
 }
 
 header {
   display: flex;
   align-items: stretch;
   margin-bottom: var(--spacing-lg);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 2px solid var(--color-neutral);
 }
 
 nav {
   display: flex;
-  flex: 1;
+  background-color: var(--color-neutral);
 }
 
 nav a {
@@ -96,11 +106,19 @@ nav a {
   align-items: center;
   justify-content: center;
   padding: var(--spacing-sm);
-  border: 2px solid var(--color-neutral);
-  border-left: none;
+  border-left: 1px solid var(--color-highlight);
   text-decoration: none;
-  color: var(--color-neutral);
+  color: var(--color-text-light);
   text-align: center;
+  font-family: var(--font-secondary);
+  font-weight: 700;
+  font-size: 1.05rem;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+nav a:hover {
+  background-color: var(--color-secondary);
+  color: var(--color-neutral);
 }
 
 .nav-and-title {
@@ -110,7 +128,7 @@ nav a {
 }
 
 .title {
-  padding: var(--spacing-sm) var(--spacing-md);
+  padding: var(--spacing-md);
 }
 
 .boxes {
@@ -206,8 +224,9 @@ footer {
 }
 
 .be-cool ol {
-  padding-left: var(--spacing-md);
-  font-size: 1.5625rem;
+  list-style-position: inside;
+  padding-left: 0;
+  font-size: 2.25rem;
   font-family: var(--font-secondary);
   font-weight: 700;
 }
@@ -222,7 +241,8 @@ footer {
 }
 
 .rules-table ul {
-  list-style: none;
+  list-style: disc;
+  padding: var(--spacing-sm) var(--spacing-md) var(--spacing-sm) var(--spacing-lg);
 }
 
 .rules-table ul + ul {
@@ -278,4 +298,58 @@ footer {
 .makers ul {
   padding-left: var(--spacing-md);
   margin-top: var(--spacing-xs);
+}
+
+.boxes p strong {
+  font-family: var(--font-secondary);
+  font-size: 1.35rem;
+  color: var(--color-primary);
+}
+
+.where > p {
+  font-family: var(--font-secondary);
+  font-size: 1.75rem;
+  color: var(--color-primary);
+}
+
+.where div p {
+  font-size: 1.25rem;
+}
+
+.tools-box p {
+  font-size: 1.2rem;
+}
+
+.equipment small,
+.policies small {
+  font-size: 1.05rem;
+}
+
+.policies > p small {
+  font-family: var(--font-secondary);
+  font-weight: 700;
+  font-size: 1.35rem;
+  color: var(--color-primary);
+}
+
+.makers section h2,
+.makers section h3 {
+  color: var(--color-primary);
+  margin-bottom: var(--spacing-xs);
+}
+.boxes section,
+.where,
+.tools-box,
+.equipment,
+.be-cool,
+.rules-table,
+.policies,
+.makers section {
+  border: none;
+  border-radius: var(--radius-md);
+}
+
+.rules-table ul + ul,
+.rules-table li {
+  border: none;
 }

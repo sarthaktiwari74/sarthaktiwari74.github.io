@@ -165,6 +165,20 @@ loop();
 
 submit.onclick = function () {
   message.textContent = "Phone number successfully entered!";
+  phoneNumber.value = "";
+  submit.disabled = true;
+  balls.length = 0;
+
+  for (const k of document.querySelectorAll(".key:not(.symbol)")) {
+    const kInput = k.querySelector("input");
+    const kFace = k.querySelector(".face");
+    kInput.checked = false;
+    kInput.disabled = false;
+    kFace.style.position = "";
+    kFace.style.left = "";
+    kFace.style.top = "";
+    kFace.style.fontSize = "";
+  }
 };
 
 back.onclick = function () {

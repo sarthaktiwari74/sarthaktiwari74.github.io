@@ -218,3 +218,19 @@ h1::after {
   text-align: center;
   color: var(--primary);
 }
+
+.key input:disabled + .face {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+#back {
+  margin-top: 0.5rem;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--accent);
+  border-radius: 4px;
+  background: var(--screen);
+  color: var(--accent);
+  font: 700 0.9rem/1 var(--display-font);
+  cursor: pointer;
+}
